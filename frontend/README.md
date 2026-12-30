@@ -17,7 +17,12 @@ the data. Demo passwords are stored in plain text, so do not enter real ones.
 To use the Flask backend, set `VITE_USE_MOCK=false`. Open the app at `http://localhost:5173`
 (not `127.0.0.1`), because the backend's CORS setting and cookie expect that origin.
 
-Production builds never include the mock. Set `VITE_API_BASE_URL` when building.
+`npm run build` leaves the mock out. Set `VITE_API_BASE_URL` when building.
+
+## Deploying to Cloudflare
+
+`npx wrangler deploy` from the repository root builds and uploads the site using `wrangler.jsonc`.
+It currently runs `npm run build:demo`, which keeps mock mode on because no backend is hosted yet.
 
 ## API the frontend expects
 

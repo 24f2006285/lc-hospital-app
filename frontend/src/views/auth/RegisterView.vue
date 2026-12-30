@@ -1,6 +1,7 @@
 <template>
   <section class="panel stack register">
     <h1>Create a patient account</h1>
+    <p v-if="USE_MOCK" class="muted">This is a demo. Your entries stay in this browser, so use made-up details and a throwaway password.</p>
     <form class="form" @submit.prevent="submit">
       <p v-if="error" class="form-error" role="alert">{{ error }}</p>
       <div class="field">
@@ -40,6 +41,7 @@ import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue3-toastify'
 import { register } from '@/api/auth'
+import { USE_MOCK } from '@/api/client'
 import { useAuthStore } from '@/store/auth'
 import { PASSWORD_HINT, PASSWORD_PATTERN } from '@/utils/validation'
 
